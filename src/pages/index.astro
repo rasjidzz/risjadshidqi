@@ -1,16 +1,532 @@
 ---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Navbar from "../components/Navbar.astro";
+import Profile from "../components/Profile.astro";
+import Hero from "../components/Hero.astro";
+import ProjectCard from "../components/ProjectCard.astro";
+import ExperienceItem from "../components/ExperienceItem.astro";
+import Education from "../components/Education.astro";
+import Footer from "../components/Footer.astro"; 
 
+const profile = {
+  name: "M. Risjad Shidqi. F",
+  role: "Software Engineer",
+  location: "Jakarta, Indonesia (UTC+7)",
+  availability: "Open for Projects and Opportunity",
+  photo: {
+    jpg: "/images/profile.jpg",
+    alt: "Foto Rasjid",
+    width: 200,
+    height: 200
+  },
+  bio:
+    "Software Engineering graduate with a strong interest in backend development and distributed systems. Experienced in building RESTful APIs using Laravel, PHP, and MySQL. Familiar with Docker, role-based access control, and scalable system design. Passionate about writing clean, maintainable code and solving real-world problems through technology.",
+  links: {
+    github: "https://github.com/rasjidzz",
+    linkedin: "https://www.linkedin.com/in/risjadshidqi/",
+    email: "mrisjads@gmail.com",
+  }
+};
+
+const projects = [
+  {
+    title: "Detect Me",
+    summary: "A healthcare application designed to support prenatal care by monitoring fetal growth and tracking pregnancy progress through an intuitive and user-friendly interface.",
+    stack: ["Flutter", "Vite", "Laravel", "Node.js"],
+    links: { demo: "https://detectme.id/" },
+    image: "/images/detectme.png"
+  },
+  {
+    title: "SAT-E (Electronic Certificate)",
+    summary: "A web-based system for creating and managing electronic certificates, enabling efficient digital document generation, validation, and distribution.",
+    stack: ["Laravel", "Angular.Js", "PostgreSQL"],
+    links: {},
+    image: "/images/sate_puti.jpg"
+  },
+  {
+    title: "Digital Valet Service",
+    summary: "A web application built with Laravel to streamline and modernize valet operations for Hotel Grand Tjokro Bandung, improving vehicle tracking and service efficiency.",
+    stack: ["Laravel", "Bootstrap", "CSS", "MySQL"],
+    links: {repo: "https://github.com/sheinafathurr1/valet-project" },
+    image: "/images/catis_valet.png"
+  },
+  {
+    title: "Sistem Plottingan Pengajaran",
+    summary: "An academic management system that helps institutions assign and manage teaching schedules, supporting team teaching and workload calculation in a structured manner.",
+    stack: ["Laravel", "MySQL", "Docker"],
+    links: { demo: "https://siplongjar.com/"},
+    image: "/images/siplongjar.png"
+  },
+  {
+    title: "Teng-Go Timesheet",
+    summary: "A timesheet management application that enables employees and administrators to record, monitor, and manage working hours efficiently.",
+    stack: ["CodeIgniter4", "MYSQL", "Bootstrap"],
+    links: {},
+    image: "/images/dashboard_tenggo.png"
+  },
+  {
+    title: "CardiaInsight",
+    summary: "A medical application focused on detecting abnormal heart rhythms, assisting in early identification and monitoring of potential cardiac conditions.",
+    stack: ["Laravel", "MySQL"],
+    links: {repo: "https://github.com/rasjidzz/Humic_CardiaInsight" },
+    image: "/images/cardainsight1.jpg"
+  }
+];
+
+const experiences = [
+  {
+    role: "Information Technology Developer",
+    company: "FIFGROUP by Astra",
+    period: "August 2025 — Now",
+    points: [
+      "Assigned in The Non-Core Development Department",
+      "Developed the Audit Digital Report application to support Audit process with 97% success rate test cases."
+    ]
+  },
+  {
+    role: "Full Stack Developer",
+    company: "Pusat Teknologi Informasi Telkom University",
+    period: "June 2024 — March 2025",
+    points: [
+      "Developed and enhanced the SAT-E (Electronic Certificate) application for online certificate creation.",
+      "Utilized Laravel for backend develpoment, managing certificate data and validation processes."
+    ]
+  },
+  {
+    role: "Full Stack Developer",
+    company: "Caatis Innovation Center",
+    period: "Sept 2024 — Feb 2025",
+    points: [
+      "Developed Digital Valet Service, full-stact web application using Laravel (PHP) to support modern valet operations.",
+      "Implemented core features such as customer registration, real=time vehicle tracking, and admin communication system."
+    ]
+  },
+    {
+    role: "Practicum and Lecturer Assistant",
+    company: "Telkom University",
+    period: "Sept 2024 — Jan 2025",
+    points: [
+      "Assist and grading 50+ students in practicum weekly.",
+      "Provides help in answering student's question related to the Subjects."
+    ]
+  },
+    {
+    role: "Endpoint Security",
+    company: "CISO Group Bank Mandiri",
+    period: "June 2024 — Sept 2024",
+    points: [
+      "Developed dashboard to monitor endpoint data."
+    ]
+  },
+  {
+    role: "Full Stack Developer",
+    company: "Inter Pariwara Global",
+    period: "July 2023 — Oct 2023",
+    points: [
+      "Design and develop the backend logic of the application to manage timeshseet data and ensure data integrity.",
+      "Integrate timesheet with existing system."
+    ]
+  },
+  {
+    role: "Software Quality Assurance",
+    company: "Code.ID",
+    period: "July 2022 — Oct 2022",
+    points: [
+      "Create detailed, and well structured Test Cases and Test Script.",
+      "Manual testing for activo X web application"
+    ]
+  }
+];
+
+const education = [
+  {
+    degree: "S.Si.Kom. Rekayasa Perangkat Lunak",
+    institution: "Telkom University",
+    period: "2021 - 2025",
+    details: [
+      "IPK 3.88/4.0, Bachelor of Software Engineering",
+      "Practicum Assistant Object Oriented Programming and Database Implementation",
+      "Assistant Lecturer Object Oriented Programming"
+    ]
+  },
+  {
+    degree: "High School Diploma - Science",
+    institution: "SMA Labschool Kebayoran",
+    period: "2017 — 2020",
+    details: [
+      "Part Of Skayave",
+      "Part Of Skylite"
+    ]
+  }
+];
 ---
+<BaseLayout title="Rasjid — Software Engineer" description="Portofolio Software Engineer: proyek, pengalaman, dan kontak.">
+  <Navbar />
+  <main>
+    <Hero />
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+    <Profile {...profile} />
+
+    <!-- <section id="projects" class="container py-12 md:py-20">
+      <div class="mb-8 flex items-end justify-between">
+        <div>
+          <h2 class="font-heading text-2xl font-bold md:text-3xl">Projects</h2>
+          <p class="mt-2 text-slate-600 dark:text-slate-300">Fokus pada impact dan kualitas.</p>
+        </div>
+        <a href="#" class="hidden text-sm text-primary-600 hover:underline md:block">See All</a>
+      </div>
+      <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {projects.map((p) => <ProjectCard {...p} />)}
+      </div>
+    </section> -->
+    <!-- Projects (show max 3) -->
+    <section id="projects" class="container py-12 md:py-20">
+      <div class="mb-8 flex items-end justify-between">
+        <div>
+          <h2 class="font-heading text-2xl font-bold md:text-3xl">Projects</h2>
+          <p class="mt-2 text-slate-600 dark:text-slate-300">Focus on impact and quality.</p>
+        </div>
+        <button id="open-projects-modal" type="button" class="hidden rounded-lg text-sm text-primary-600 underline underline-offset-4 hover:text-primary-700 md:block">
+          See All
+        </button>
+      </div>
+      <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {projects.slice(0, 3).map((p) => <ProjectCard {...p} />)}
+      </div>
+    </section>
+
+    <section id="experience" class="border-y border-slate-200/60 bg-slate-50 py-12 dark:border-slate-800 dark:bg-slate-950 md:py-20">
+      <div class="container">
+        <h2 class="font-heading text-2xl font-bold md:text-3xl">Experience</h2>
+        <ol class="mt-8 space-y-6 border-l border-slate-200/60 pl-4 dark:border-slate-800">
+          {experiences.map((e) => <ExperienceItem {...e} />)}
+        </ol>
+      </div>
+    </section>
+
+    <section id="education" class="container py-12 md:py-20">
+      <h2 class="font-heading text-2xl font-bold md:text-3xl">Education</h2>
+      <ol class="mt-8 space-y-6 border-l border-slate-200/60 pl-4 dark:border-slate-800">
+        {education.map((ed) => <Education {...ed} />)}
+      </ol>
+    </section>
+
+    <!-- Modal ALl Projects -->
+    <!-- <div id="projects-modal" class="fixed inset-0 z-50 hidden">
+      <div class="modal-overlay absolute inset-0 bg-slate-900/50 backdrop-blur-sm transition-opacity duration-200 opacity-0 dark:bg-black/60"></div>
+
+      <div class="relative mx-auto flex min-h-full items-center justify-center p-4">
+        <div class="modal-panel w-full max-w-6xl transform overflow-hidden rounded-2xl bg-white ring-1 ring-slate-200 shadow-2xl transition-all duration-200 opacity-0 translate-y-3 scale-95 dark:bg-slate-900 dark:ring-slate-800">
+          <div class="sticky top-0 z-10 flex items-center justify-between border-b border-slate-200 bg-gradient-to-r from-primary-500/10 via-fuchsia-500/10 to-rose-500/10 px-5 py-4 dark:border-slate-800">
+            <h3 id="projects-modal-title" class="font-heading text-lg font-bold text-slate-900 dark:text-white">
+              All Projects
+            </h3>
+            <button data-close type="button" class="inline-flex items-center gap-2 rounded-lg border border-slate-200 px-3 py-1.5 text-sm text-slate-700 hover:bg-white/60 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800" aria-label="Close">
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.3 5.7a1 1 0 0 0-1.4-1.4L12 9.17 7.1 4.3a1 1 0 1 0-1.4 1.4L10.83 12l-5.1 4.9a1 1 0 1 0 1.4 1.4l4.87-4.83 4.9 4.9a1 1 0 0 0 1.4-1.42L13.17 12l5.13-4.9Z"/></svg>
+              <span class="sr-only">Close</span>
+            </button>
+          </div>
+
+          <div class="max-h-[75vh] overflow-y-auto p-5">
+            <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {projects.map((p) => <ProjectCard {...p} />)}
+            </div>
+          </div>
+
+          <div class="flex items-center justify-end gap-2 border-t border-slate-200 bg-slate-50/60 px-5 py-3 dark:border-slate-800 dark:bg-slate-950/40">
+            <button data-close type="button" class="btn-outline px-4 py-2">Close</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script is:inline>
+      (function () {
+        const html = document.documentElement;
+        const modal = document.getElementById("projects-modal");
+        if (!modal) return;
+
+        const overlay = modal.querySelector(".modal-overlay");
+        const panel = modal.querySelector(".modal-panel");
+        const openBtn = document.getElementById("open-projects-modal");
+        const closeBtns = modal.querySelectorAll("[data-close]");
+
+        const focusSelectors = [
+          "a[href]",
+          "button:not([disabled])",
+          "textarea:not([disabled])",
+          "input:not([disabled])",
+          "select:not([disabled])",
+          "[tabindex]:not([tabindex='-1'])"
+        ];
+
+        function getFocusable() {
+          return panel.querySelectorAll(focusSelectors.join(", "));
+        }
+
+        function animateOpen() {
+          modal.classList.remove("hidden");
+          requestAnimationFrame(() => {
+            overlay.classList.remove("opacity-0");
+            panel.classList.remove("opacity-0","translate-y-3","scale-95");
+          });
+        }
+
+        function animateClose(cb) {
+          overlay.classList.add("opacity-0");
+          panel.classList.add("opacity-0","translate-y-3","scale-95");
+          const onEnd = (e) => {
+            if (e.target !== panel) return;
+            panel.removeEventListener("transitionend", onEnd);
+            cb && cb();
+          };
+          panel.addEventListener("transitionend", onEnd);
+        }
+
+        function open() {
+          if (!modal || !overlay || !panel) return;
+          overlay.classList.add("opacity-0");
+          panel.classList.add("opacity-0","translate-y-3","scale-95");
+          animateOpen();
+          html.classList.add("overflow-hidden");
+
+          const focusables = getFocusable();
+          (focusables[0] || panel).focus();
+        }
+
+        function close() {
+          if (!modal) return;
+          animateClose(() => {
+            modal.classList.add("hidden");
+            html.classList.remove("overflow-hidden");
+            openBtn && openBtn.focus();
+          });
+        }
+
+        function trapFocus(e) {
+          const isOpen = !modal.classList.contains("hidden");
+          if (!isOpen) return;
+          if (e.key !== "Tab") return;
+
+          const focusables = Array.from(getFocusable());
+          if (focusables.length === 0) return;
+
+          const first = focusables[0];
+          const last = focusables[focusables.length - 1];
+
+          if (e.shiftKey && document.activeElement === first) {
+            last.focus();
+            e.preventDefault();
+          } else if (!e.shiftKey && document.activeElement === last) {
+            first.focus();
+            e.preventDefault();
+          }
+        }
+
+        openBtn && openBtn.addEventListener("click", open);
+        closeBtns.forEach((b) => b.addEventListener("click", close));
+
+        modal.addEventListener("click", (e) => {
+          if (e.target === overlay) close();
+        });
+
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "Escape" && !modal.classList.contains("hidden")) close();
+          trapFocus(e);
+        });
+      })();
+    </script> -->
+
+    <div id="projects-modal" class="fixed inset-0 z-50 hidden">
+  <div class="modal-overlay absolute inset-0 bg-slate-900/50 backdrop-blur-sm transition-opacity duration-200 opacity-0 dark:bg-black/60"></div>
+
+  <div class="relative mx-auto flex min-h-full items-center justify-center p-4">
+    <div class="modal-panel w-full max-w-6xl transform overflow-hidden rounded-2xl bg-white ring-1 ring-slate-200 shadow-2xl transition-all duration-200 opacity-0 translate-y-3 scale-95 dark:bg-slate-900 dark:ring-slate-800" role="dialog" aria-modal="true" aria-labelledby="projects-modal-title">
+      <div class="sticky top-0 z-10 flex items-center justify-between border-b border-slate-200 bg-gradient-to-r from-primary-500/10 via-fuchsia-500/10 to-rose-500/10 px-5 py-4 dark:border-slate-800">
+        <h3 id="projects-modal-title" class="font-heading text-lg font-bold text-slate-900 dark:text-white">All Projects</h3>
+        <button data-close type="button" class="inline-flex items-center gap-2 rounded-lg border border-slate-200 px-3 py-1.5 text-sm text-slate-700 hover:bg-white/60 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800" aria-label="Close">
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.3 5.7a1 1 0 0 0-1.4-1.4L12 9.17 7.1 4.3a1 1 0 1 0-1.4 1.4L10.83 12l-5.1 4.9a1 1 0 1 0 1.4 1.4l4.87-4.83 4.9 4.9a1 1 0 0 0 1.4-1.42L13.17 12l5.13-4.9Z"/></svg>
+          <span class="sr-only">Close</span>
+        </button>
+      </div>
+
+      <div class="max-h-[75vh] overflow-y-auto p-5">
+        <div id="projects-grid" class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {projects.map((p, i) => (
+            <div data-project-item data-index={i}>
+              <ProjectCard {...p} />
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div class="flex flex-col items-center justify-between gap-3 border-t border-slate-200 bg-slate-50/60 px-5 py-3 md:flex-row dark:border-slate-800 dark:bg-slate-950/40">
+        <div class="text-sm text-slate-500 dark:text-slate-400">
+          <span id="projects-page-info">Page 1 of 1</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <button data-page="prev" type="button" class="inline-flex items-center rounded-lg border border-slate-200 px-3 py-1.5 text-sm text-slate-700 hover:bg-white/60 disabled:opacity-40 disabled:cursor-not-allowed dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800">Prev</button>
+          <nav id="projects-pagination" class="flex items-center gap-1" aria-label="Pagination"></nav>
+          <button data-page="next" type="button" class="inline-flex items-center rounded-lg border border-slate-200 px-3 py-1.5 text-sm text-slate-700 hover:bg-white/60 disabled:opacity-40 disabled:cursor-not-allowed dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800">Next</button>
+        </div>
+        <div class="md:min-w-[80px] flex justify-end">
+          <button data-close type="button" class="btn-outline px-4 py-2">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script is:inline>
+  (function () {
+    const html = document.documentElement;
+    const modal = document.getElementById("projects-modal");
+    if (!modal) return;
+
+    const overlay = modal.querySelector(".modal-overlay");
+    const panel = modal.querySelector(".modal-panel");
+    const grid = modal.querySelector("#projects-grid");
+    const items = Array.from(modal.querySelectorAll("[data-project-item]"));
+    const openBtn = document.getElementById("open-projects-modal");
+    const closeBtns = modal.querySelectorAll("[data-close]");
+    const pageInfo = modal.querySelector("#projects-page-info");
+    const pagination = modal.querySelector("#projects-pagination");
+    const prevBtn = modal.querySelector('[data-page="prev"]');
+    const nextBtn = modal.querySelector('[data-page="next"]');
+
+    const perPage = 6;
+    const totalPages = Math.max(1, Math.ceil(items.length / perPage));
+    let currentPage = 1;
+
+    const focusSelectors = [
+      "a[href]",
+      "button:not([disabled])",
+      "textarea:not([disabled])",
+      "input:not([disabled])",
+      "select:not([disabled])",
+      "[tabindex]:not([tabindex='-1'])"
+    ];
+    function getFocusable() {
+      return panel.querySelectorAll(focusSelectors.join(", "));
+    }
+
+    function setVisibility(page) {
+      const start = (page - 1) * perPage;
+      const end = start + perPage;
+      items.forEach((el, i) => {
+        const show = i >= start && i < end;
+        el.classList.toggle("hidden", !show);
+      });
+    }
+
+    function renderPaginationControls() {
+      const fragments = [];
+      for (let i = 1; i <= totalPages; i++) {
+        fragments.push(
+          `<button type="button" data-goto="${i}" class="min-w-9 rounded-lg border px-3 py-1.5 text-sm ${i === currentPage ? "bg-primary-600 text-white border-primary-600" : "border-slate-200 text-slate-700 hover:bg-white/60 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800"}" ${i === currentPage ? 'aria-current="page"' : ""}>${i}</button>`
+        );
+      }
+      pagination.innerHTML = fragments.join("");
+    }
+
+    function updateNavState() {
+      pageInfo.textContent = "Page " + currentPage + " of " + totalPages;
+      if (prevBtn) prevBtn.disabled = currentPage <= 1;
+      if (nextBtn) nextBtn.disabled = currentPage >= totalPages;
+      pagination.querySelectorAll("[data-goto]").forEach((el) => {
+        const page = Number(el.getAttribute("data-goto"));
+        if (page === currentPage) {
+          el.classList.add("bg-primary-600","text-white","border-primary-600");
+          el.setAttribute("aria-current","page");
+        } else {
+          el.classList.remove("bg-primary-600","text-white","border-primary-600");
+          el.removeAttribute("aria-current");
+        }
+      });
+    }
+
+    function goTo(page) {
+      currentPage = Math.min(Math.max(1, page), totalPages);
+      setVisibility(currentPage);
+      updateNavState();
+    }
+
+    function animateOpen() {
+      modal.classList.remove("hidden");
+      requestAnimationFrame(() => {
+        overlay.classList.remove("opacity-0");
+        panel.classList.remove("opacity-0","translate-y-3","scale-95");
+      });
+    }
+
+    function animateClose(cb) {
+      overlay.classList.add("opacity-0");
+      panel.classList.add("opacity-0","translate-y-3","scale-95");
+      const onEnd = (e) => {
+        if (e.target !== panel) return;
+        panel.removeEventListener("transitionend", onEnd);
+        if (cb) cb();
+      };
+      panel.addEventListener("transitionend", onEnd);
+    }
+
+    function open() {
+      if (!modal || !overlay || !panel) return;
+      overlay.classList.add("opacity-0");
+      panel.classList.add("opacity-0","translate-y-3","scale-95");
+      renderPaginationControls();
+      goTo(1);
+      animateOpen();
+      html.classList.add("overflow-hidden");
+      const focusables = getFocusable();
+      (focusables[0] || panel).focus();
+    }
+
+    function close() {
+      animateClose(() => {
+        modal.classList.add("hidden");
+        html.classList.remove("overflow-hidden");
+        if (openBtn) openBtn.focus();
+      });
+    }
+
+    function trapFocus(e) {
+      const isOpen = !modal.classList.contains("hidden");
+      if (!isOpen || e.key !== "Tab") return;
+      const focusables = Array.from(getFocusable());
+      if (focusables.length === 0) return;
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        last.focus();
+        e.preventDefault();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        first.focus();
+        e.preventDefault();
+      }
+    }
+
+    if (openBtn) openBtn.addEventListener("click", open);
+    closeBtns.forEach((b) => b.addEventListener("click", close));
+    modal.addEventListener("click", (e) => {
+      if (e.target === overlay) close();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !modal.classList.contains("hidden")) close();
+      trapFocus(e);
+    });
+
+    if (prevBtn) prevBtn.addEventListener("click", () => goTo(currentPage - 1));
+    if (nextBtn) nextBtn.addEventListener("click", () => goTo(currentPage + 1));
+    pagination.addEventListener("click", (e) => {
+      const target = e.target.closest("[data-goto]");
+      if (!target) return;
+      const page = Number(target.getAttribute("data-goto"));
+      if (!Number.isNaN(page)) goTo(page);
+    });
+  })();
+</script>
+
+  </main>
+  <Footer />
+</BaseLayout>

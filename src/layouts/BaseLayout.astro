@@ -1,0 +1,73 @@
+---
+import "../styles/global.css";
+const { title = "Portfolio", description = "Software Engineer Portfolio", ogImage = "/og.jpg" } = Astro.props;
+---
+<html lang="id" class="h-full scroll-smooth">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImage} />
+    <link rel="icon" href="/logo.png" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+
+    <script is:inline>
+      (function () {
+        try {
+          const saved = localStorage.getItem("theme");
+          const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+          const mode = (saved === "light" || saved === "dark") ? saved : (prefersDark ? "dark" : "light");
+          if (mode === "dark") document.documentElement.classList.add("dark");
+        } catch {}
+      })();
+    </script>
+  </head>
+  <body class="h-full bg-white text-slate-800 dark:bg-slate-950 dark:text-slate-100 font-sans">
+    <slot />
+    <script is:inline>
+      (function () {
+        const storageKey = "theme";
+        const root = document.documentElement;
+
+        function apply(mode) {
+          if (mode === "dark") root.classList.add("dark");
+          else root.classList.remove("dark");
+        }
+        function init() {
+          try {
+            const saved = localStorage.getItem(storageKey);
+            const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+            const mode = (saved === "light" || saved === "dark") ? saved : (prefersDark ? "dark" : "light");
+            apply(mode);
+          } catch (err) {
+          }
+        }
+        function toggle() {
+          const next = root.classList.contains("dark") ? "light" : "dark";
+          apply(next);
+          try { localStorage.setItem(storageKey, next); } catch {}
+        }
+
+        if (!window.__themeToggleBound) {
+          init();
+          document.addEventListener("click", (e) => {
+            const target = e.target;
+            if (target && target.closest && target.closest("#theme-toggle")) {
+              toggle();
+            }
+          });
+          document.addEventListener("keyup", (e) => {
+            const el = e.target && e.target.closest ? e.target.closest("#theme-toggle") : null;
+            if (el && e.key === "Enter") toggle();
+          });
+          window.__themeToggleBound = true;
+        }
+      })();
+    </script>
+  </body>
+</html>

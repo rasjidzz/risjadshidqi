@@ -1,0 +1,87 @@
+---
+export interface Props {
+  name: string;
+  role: string;
+  location?: string;
+  availability?: string;
+  photo: {
+    jpg: string; // fallback jpg/png
+    webp?: string; // opsional webp
+    alt?: string;
+    width?: number;
+    height?: number;
+  };
+  bio: string;
+  links?: {
+    github?: string;
+    linkedin?: string;
+    email?: string;
+    website?: string;
+  };
+}
+
+const {
+  name,
+  role,
+  location = "",
+  availability = "",
+  photo,
+  bio,
+  links = {}
+} = Astro.props as Props;
+---
+<section id="profile" class="container py-12 md:py-16">
+  <div class="grid items-center gap-8 md:grid-cols-[200px,1fr]">
+    <div class="flex justify-center md:justify-start">
+      <picture>
+        {photo.webp && <source srcset={photo.webp} type="image/webp" />}
+        <img
+          src={photo.jpg}
+          alt={photo.alt ?? `Foto ${name}`}
+          width={photo.width ?? 200}
+          height={photo.height ?? 200}
+          decoding="async"
+          loading="lazy"
+          class="h-40 w-40 rounded-full object-cover ring-2 ring-primary-300 dark:ring-primary-700"
+        />
+      </picture>
+    </div>
+
+    <div>
+      <div class="flex flex-wrap items-center gap-3">
+        <h2 class="font-heading text-2xl font-bold md:text-3xl">{name}</h2>
+        <span class="rounded-full border px-3 py-1 text-xs text-slate-600 dark:text-slate-300 dark:border-slate-800 border-slate-200">
+          {role}
+        </span>
+      </div>
+
+      <div class="mt-3 flex flex-wrap items-center gap-3 text-sm text-slate-600 dark:text-slate-300">
+        {location && (
+          <span class="inline-flex items-center gap-1">
+            <svg width="16" height="16" viewBox="0 0 24 24" class="opacity-70" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5Z"/></svg>
+            {location}
+          </span>
+        )}
+        {availability && (
+          <span class="badge">
+            <span class="h-2 w-2 rounded-full bg-green-500"></span>
+            {availability}
+          </span>
+        )}
+      </div>
+
+      <p class="mt-4 max-w-prose text-slate-700 dark:text-slate-200">
+        {bio}
+      </p>
+
+      {(links.github || links.linkedin || links.email || links.website) && (
+        <div class="mt-6 flex flex-wrap gap-3">
+          {links.github && <a href={links.github} class="btn-outline px-4">GitHub</a>}
+          {links.linkedin && <a href={links.linkedin} class="btn-outline px-4">LinkedIn</a>}
+          {links.website && <a href={links.website} class="btn-outline px-4">Website</a>}
+          {links.email && <a href={`mailto:${links.email}`} class="btn-primary px-4">Email</a>}
+        </div>
+      )}
+    </div>
+  </div>
+</section>
